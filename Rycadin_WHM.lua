@@ -180,9 +180,8 @@ function init_gear_sets()
         rring="Ephedra Ring",
         feet="Vanya Clogs",
     }
-    -- sets.midcast.StatusRemoval = {
-    --     head="Orison Cap +2",legs="Orison Pantaloons +2"}
-    sets.midcast['Erase'] = {
+    sets.midcast.StatusRemoval = {
+        main="Yagrush",
         head="Ebers Cap +3", --DV+24%
         neck="Cleric's Torque", -- Erase+1
     }
