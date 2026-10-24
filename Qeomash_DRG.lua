@@ -93,6 +93,7 @@ function init_gear_sets()
 
     sets.TH = {
         head="Volte Cap", -- +1
+        body="Volte Jupon", --TH+2
         waist="Chaac Belt", --TH+1
     }
 
@@ -204,7 +205,7 @@ function init_gear_sets()
         neck="Dragoon's Collar +2",
         lear="Thrud Earring",
         body="Peltast's Plackart +3",
-        hands="Pteroslaver Finger Gauntlets +3", --WSD+5%
+        hands="Pteroslaver Finger Gauntlets +4", --WSD+5%
         lring="Cornelia's Ring",
         legs="Vishap Brais +3",
         back=Brigantias.STR_WSD,
@@ -218,7 +219,7 @@ function init_gear_sets()
 
     sets.precast.JA.Angon = {
         ammo="Angon",
-        hands="Pteroslaver Finger Gauntlets +3"}
+        hands="Pteroslaver Finger Gauntlets +4"}
     -- Jumps
     sets.JumpSpecialGear = {
         feet="Vishap Greaves +2"
@@ -287,16 +288,15 @@ function init_gear_sets()
     }
     sets.precast.FC = {
         -- ammo="Impatiens",
-        -- head="Cizin Helm +1",
+        head="Carmine Mask",
+        neck="Baetyl Pendant", --FC+4%
         ear2="Loquacious Earring",
-        legs="Homam Cosciales",
-        -- hands="Leyline Gloves",
-        -- legs="Limbo Trousers",
-        -- ring1="Prolix Ring",
-        -- ring2="Weatherspoon Ring"
+        legs="Homam Cosciales", -- should become Enif
+        feet="Carmine Greaves +1",
     }
     sets.midcast.Breath = {
         head="Vishap Armet +2",
+        neck="Adad Amulet",
         --ring1="Dreki Ring" })
     }
 
