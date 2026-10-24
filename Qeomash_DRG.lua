@@ -7,11 +7,56 @@ function get_sets()
     include('Mote-Include.lua')
 end
 
+function binds_on_load()
+    debug_log("...entered local binds_on_load")
+
+    send_command('bind f9 gs c cycle WeaponSet')
+    send_command('bind ~f9 gs c cycle WeaponSet reverse')
+    send_command('bind !f9 gs c reset WeaponSet')
+
+    send_command('bind f10 gs c cycle IdleMode')
+    send_command('bind ~f10 gs c cycle IdleMode reverse')
+    send_command('bind !f10 gs c reset IdleMode')
+
+    send_command('bind f11 gs c cycle CastingMode')
+    send_command('bind ~f11 gs c cycle CastingMode reverse')
+    -- send_command('bind !f11 gs c reset CastingMode')
+
+    send_command('bind f12 gs c cycle HybridMode')
+    send_command('bind ~f12 gs c cycle HybridMode reverse')
+    send_command('bind !f12 gs c reset HybridMode')
+
+end
+
+function binds_on_unload()
+    send_command('unbind f9')
+    send_command('unbind ~f9')
+    send_command('unbind !f9')
+    send_command('unbind f10')
+    send_command('unbind ~f10')
+    send_command('unbind !f10')
+    send_command('unbind f11')
+    send_command('unbind ~f11')
+    -- send_command('unbind !f11')
+    send_command('unbind f12')
+    send_command('unbind ~f12')
+    send_command('unbind !f12')
+end
+
 function user_setup()
-    enable('main','sub','ranged', 'ammo')
+
+    enable_all_slots()
+    state.WeaponSet = M{['description'] = 'WeaponSet'}
+    state.OffenseMode:options('Normal', 'Attack')
+    state.HybridMode:options('Normal', 'TreasureHunter', 'ProcNeck')
+    state.IdleMode:options('Normal')
+    state.WeaponSet:options(
+        'Trishula', "Gungnir", "Gae Buide",
+        'Naegling', "Shining One"
+    )
     select_default_macro_book()
     send_command('wait 2;input /lockstyleset 10')
-    equip(sets.mainweapons)
+    send_command('gs c reset WeaponSet')
 end
 
 function init_gear_sets()
@@ -20,28 +65,31 @@ function init_gear_sets()
     Brigantias.STR_DA = { name="Brigantia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','"Dbl.Atk."+10',}}
     Brigantias.STR_WSD = { name="Brigantia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}}
 
-    sets.trishula = {
+    sets.WeaponSet = {}
+    sets.WeaponSet["Trishula"] = {
         main="Trishula",
         sub="Utu Grip",
         ammo="Coiste Bodhar",
     }
-    sets.shiningone = {
+    sets.WeaponSet["Shining One"] = {
         main="Shining One",
         sub="Utu Grip",
-        -- ranged="Lamiabane",
         ammo="Coiste Bodhar",
     }
-    sets.gungnir = {
+    sets.WeaponSet["Gungnir"] = {
         main="Gungnir",
         sub="Utu Grip",
-        -- ranged="Lamiabane",
         ammo="Coiste Bodhar",
     }
-    sets.naegling = {
+    sets.WeaponSet["Gae Buide"] = {
+        main="Gae Buide",
+        sub="Utu Grip",
+        ammo="Coiste Bodhar",
+    }
+    sets.WeaponSet["Naegling"] = {
         main="Naegling",
         ammo="Coiste Bodhar",
     }
-    sets.mainweapons = sets.trishula
 
     sets.TH = {
         head="Volte Cap", -- +1
