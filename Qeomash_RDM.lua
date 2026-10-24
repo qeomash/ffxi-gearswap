@@ -86,7 +86,7 @@ function user_setup()
     -- state.OffenseMode:options('Normal', 'Attack')
     state.HybridMode:options('Normal', 'DT', 'Accuracy', "Enspell")
     state.CastingMode:options('Normal', 'Resistant')
-    state.IdleMode:options('Normal', 'DT', 'Refresh')
+    state.IdleMode:options('Normal', 'DT', 'Refresh', 'AutoRegen')
     state.WeaponSet:options('Normal',
         'Crocea+Daybreak', 'Naegling', "Crocea+Thib", 'Maxentius', "Crocea+Demersal",
         'Daggers', 'Excalibur', 'DiamondAspis', '1DMG')
@@ -242,11 +242,23 @@ function init_gear_sets()
     )
     sets.idle.Refresh = set_combine(sets.idle,
         {
+            main=gear.Colada.Refresh, -- +2
+            sub="Archduke's Shield", -- +1
             ammo="Homiliary",
             head=sets.Relic.head, --Refresh+2
             body=sets.Empyrean.body, --Refresh+4
             lring="Stikini Ring +1", --Refresh+1
             rring="Stikini Ring +1", --refresh+1
+        }
+    )
+    sets.idle.AutoRegen = set_combine(sets.idle.Refresh,
+        {
+            main="Bolelabunga", -- +1
+            head="Null Masque", -- +3
+            neck="Bathy Choker", -- +1
+            waist="Null Belt", -- +3
+            lring="Chirich Ring +1", --Regen+2
+            rring="Chirich Ring +1", --Regen+2
         }
     )
     sets.resting = sets.idle.Refresh
