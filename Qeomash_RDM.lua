@@ -345,7 +345,7 @@ function init_gear_sets()
     sets.midcast['Enhancing Magic'] = {
         main=gear.Colada.EnhancingDur,
         sub="Ammurapi Shield", --Dura+10%
-        head="Carmine Mask", --+10
+        head="Umuthi Hat", --+13
         neck="Hoxne Torque", -- +30
         lear="Mimir Earring", -- +10
         rear="Lethargy Earring +1", -- duration+8%
@@ -362,6 +362,7 @@ function init_gear_sets()
         {
             main="Pukulatmuj +1", -- +11
             sub="Forfend +1", -- +10
+            head="Umuthi Hat", --+13
             neck="Hoxne Torque", -- +30
             hands=sets.Relic.Hands, -- +25
             lear="Mimir Earring", -- +10
