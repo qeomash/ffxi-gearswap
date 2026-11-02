@@ -51,7 +51,7 @@ function user_setup()
     state.HybridMode:options('Normal', 'TreasureHunter', 'ProcNeck')
     state.IdleMode:options('Normal')
     state.WeaponSet:options(
-        'Trishula', "Gungnir", "Gae Buide",
+        "Gae Buide", 'Trishula', "Gungnir",
         'Naegling', "Shining One"
     )
     select_default_macro_book()
@@ -210,6 +210,7 @@ function init_gear_sets()
         legs="Vishap Brais +3",
         back=Brigantias.STR_WSD,
     })
+    sets.precast.WS["Diarmuld"] = sets.precast.WS["Camlann's Torment"]
     sets.precast.WS["Geirskogul"] = set_combine(sets.baseWS.Str, {
         neck="Dragoon's Collar +2",
         lear="Thrud Earring",
