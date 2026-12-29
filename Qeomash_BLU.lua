@@ -49,14 +49,14 @@ function user_setup()
     -- state.HybridMode:options('Normal', 'DT', 'Accuracy')
     state.CastingMode:options('Normal', 'Resistant')
     state.IdleMode:options('Normal', 'DT', 'Refresh')
-    state.WeaponSet:options('Naegling', 'Tizona', 'Nuking', 'Learning')
-
+    state.WeaponSet:options('Naegling', 'Tizona+Thib', 'Tizona+Zantetsuken', 'Nuking', 'Learning')
 
     select_default_macro_book()
     send_command('wait 2;input /lockstyleset 21')
 end
 
 function job_setup()
+    send_command('gs c reset WeaponSet')
     windower.add_to_chat(64,'* aset setlist')
     windower.add_to_chat(64,'* aset spellset <setname>')
     state.Buff['Burst Affinity'] = buffactive['Burst Affinity'] or false
@@ -250,9 +250,14 @@ function init_gear_sets()
         sub="Thibron",
         ammo="Coiste Bodhar",
     }
-    sets.WeaponSet["Tizona"] = {
+    sets.WeaponSet["Tizona+Thib"] = {
         main="Tizona",
         sub="Thibron",
+        ammo="Coiste Bodhar",
+    }
+    sets.WeaponSet["Tizona+Zantetsuken"] = {
+        main="Tizona",
+        sub="Zantetsuken",
         ammo="Coiste Bodhar",
     }
     sets.WeaponSet["Learning"] = {
@@ -339,7 +344,7 @@ function init_gear_sets()
         head="Nyame Helm", --DT7%
         neck="Null Loop", --DT5%, accuracy
         body="Malignance Tabard", --DT9%
-        hands="Nyame Gauntlets", --DT7%
+        hands="Hashishin Bazubands +3", --DT10%
         waist="Flume Belt", --PDT-4%
         legs="Nyame Flanchard", --DT-8%
         feet="Nyame Sollerets", --DT-7%
