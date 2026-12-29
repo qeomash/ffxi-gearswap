@@ -17,8 +17,8 @@ function binds_on_load()
     send_command('bind ~f10 gs c cycle IdleMode reverse')
     send_command('bind !f10 gs c reset IdleMode')
 
-    send_command('bind f11 gs c cycle CastingMode')
-    send_command('bind ~f11 gs c cycle CastingMode reverse')
+    send_command('bind f11 gs c cycle OffenseMode')
+    send_command('bind ~f11 gs c cycle OffenseMode reverse')
     -- send_command('bind !f11 gs c reset CastingMode')
 
     send_command('bind f12 gs c cycle HybridMode')
@@ -45,8 +45,9 @@ end
 function user_setup()
     enable_all_slots()
     state.WeaponSet = M{['description'] = 'WeaponSet'}
-    state.OffenseMode:options('Normal', 'Attack')
-    state.HybridMode:options('Normal', 'TreasureHunter', 'ProcNeck')
+    state.OffenseMode:options('Normal', 'Attack', 'TreasureHunter', 'Accuracy')
+    state.RangedMode:options('Normal', 'Attack', 'TreasureHunter')
+    state.HybridMode:options('Normal', 'TreasureHunter', 'DT', 'ProcNeck')
     state.IdleMode:options('Normal')
     state.WeaponSet:options(
         'Daggers', 'Naegling',
@@ -75,7 +76,7 @@ function init_gear_sets()
         sub="Aern Dagger II",
     }
     sets.WeaponSet['Procs: Katana'] = {
-        main="Debahocho",
+        main="Trainee Burin",
         sub="Aern Dagger II",
     }
     sets.WeaponSet['Procs: GKT'] = {
@@ -91,23 +92,43 @@ function init_gear_sets()
         waist="Chaac Belt", --TH+1
         legs="Volte Hose", --TH+1
     }
+    sets.crossbow = {
+        ranged="One-eyed",
+        ammo="Acid Bolt",
+    }
 
     sets.engagedBase = {
         ammo="Coiste Bodhar",
-        head="Malignance Chapeau",
-        neck="Asperity Necklace",
+        head=gear.Adhemar.A.head,
+        -- neck="Asperity Necklace",
+        neck="Anu Torque",
         ear1="Sherida Earring",
         ear2="Skulker's Earring +1",
         body=gear.Adhemar.A.body,
         hands="Malignance Gloves",
         lring="Petrov Ring",
         rring="Epona's Ring",
-        back="Canny Cape",
+        back="Null Shawl",
         waist="Windbuffet Belt +1", --TA+2%,QA+2%
         legs="Malignance Tights",
         feet="Malignance Boots",
     }
     sets.engaged = sets.engagedBase
+    sets.engaged.Attack = set_combine(sets.engagedBase, {
+        head="Magnifying Spectacles",
+    })
+    sets.engaged.Accuracy = set_combine(sets.engagedBase, {
+        head="Malignance Chapeau",
+        body="Malignance Tabard", --DT9%
+        hands="Malignance Gloves",
+        legs="Malignance Tights",
+        feet="Malignance Boots",
+    })
+    sets.engaged.DT = set_combine(sets.engagedBase, {
+        neck="Loricate Torque +1",
+        head="Malignance Chapeau",
+        body="Malignance Tabard",
+    })
     sets.engaged.TreasureHunter = set_combine(sets.engagedBase, sets.TH)
     sets.engaged.ProcNeck = set_combine(sets.engagedBase, {
         neck="Hoxne Torque", -- Skills +30
@@ -129,32 +150,40 @@ function init_gear_sets()
     sets.baseWS = {}
     sets.baseWS.Str = {
         head="Gleti's Mask",
-        ear1="Telos Earring",
-        ear2="Moonshade Earring", -- TPBonus+250
+        lear="Sherida Earring",
+        rear="Moonshade Earring",
         body="Gleti's Cuirass",
         hands="Meghanada Gloves +2",
-        ring1="Pyrosoul Ring",
-        rring="Epona's Ring",
-        waist="Sweordfaetels",
+        lring="Regal Ring",
+        rring="Cornelia's Ring",
+        waist="Sailfi Belt +1",
         legs="Gleti's Breeches",
         feet="Gleti's Boots",
     }
     sets.baseWS.Dex = {
         head="Malignance Chapeau", --DEX+40
-        ear1="Moonshade Earring", -- TPBonus+250
-        ear2="Telos Earring",
+        lear="Sherida Earring",
+        rear="Moonshade Earring",
         body="Meghanada Cuirie +2",
         hands="Meghanada Gloves +2",
-        ring1="Pyrosoul Ring",
-        rring="Epona's Ring",
+        lring="Regal Ring",
+        rring="Cornelia's Ring",
         waist="Sweordfaetels",
         legs="Gleti's Breeches",
         feet="Meghanada Jambeaux +2",
     }
     sets.precast.WS = sets.baseWS.Str
 
+    sets.precast.WS["Mandallic Stab"] = set_combine(sets.baseWS.Dex, {
+        lear="Sherida Earring",
+        rear="Moonshade Earring",
+        lring="Regal Ring",
+        rring="Cornelia's Ring",
+    })
+
     sets.precast.WS['Dancing Edge'] = set_combine(sets.baseWS.Dex, {})
     sets.precast.WS['Evisceration'] = set_combine(sets.baseWS.Dex, {neck='Fotia Gorget'})
+    sets.precast.WS['Savage Blade'] = set_combine(sets.baseWS.Str, {})
 
     sets.precast.JA['Steal'] = {
         head="Rogue's Bonnet",
@@ -172,6 +201,34 @@ function init_gear_sets()
     sets.precast.Waltz = {
         head="Mummu Bonnet +2" -- Potency?
     }
+
+    sets.precast.FC = {
+        neck="Baetyl Pendant", --FC+4%
+        lear="Loquacious Earring",
+        lring="Weatherspoon Ring",
+        legs="Homam Cosciales",
+    }
+
+    sets.precast.RA = {
+        body="Volte Harness", --Snap+2
+        lring="Chirich Ring +1",
+        rring="Chirich Ring +1",
+        feet="Meghanada Jambeaux +2", -- Snap+10
+    }
+    sets.precast.RA.TreasureHunter = set_combine(sets.precast.RA, sets.TH)
+    sets.midcast.RA = {
+        -- head="Malignance Chapeau",
+        head="Magnifying Spectacles",
+        body="Malignance Tabard",
+        hands="Malignance Gloves",
+        legs="Malignance Tights",
+        feet="Malignance Boots",
+        lring="Chirich Ring +1",
+        rring="Chirich Ring +1",
+    }
+    -- hmm, this doesn't work
+    -- sets.midcast.TreasureHunter.RA = set_combine(sets.midcast.RA, sets.TH)
+    sets.midcast.RA.TreasureHunter = set_combine(sets.midcast.RA, sets.TH)
 
 end
 
