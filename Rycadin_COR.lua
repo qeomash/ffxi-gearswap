@@ -38,10 +38,17 @@ end
 
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
 function user_setup()
+    enable_all_slots()
+    state.WeaponSet = M{['description'] = 'WeaponSet'}
+    state.WeaponSet:options(
+        'Naegling',
+        "Ranged: Magical", "Ranged: Physical",
+        'Daggers'
+    )
     state.OffenseMode:options('Ranged', 'Melee', 'Acc')
     state.RangedMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Normal', 'Acc', 'Att', 'Mod')
-    state.CastingMode:options('Normal', 'Resistant')
+    -- state.CastingMode:options('Normal', 'Resistant')
     state.IdleMode:options('Normal', 'DT', 'Refresh')
 
     gear.MainGun = "Fomalhaut"
@@ -53,16 +60,46 @@ function user_setup()
 
     -- Additional local binds
     -- send_command('bind ^` input /ja "Double-up" <me>')
-    send_command('wait 2;input /lockstyleset 21')
     select_default_macro_book()
+    send_command('wait 2;input /lockstyleset 21')
+    send_command('gs c reset WeaponSet')
 end
 
 function binds_on_load()
+    debug_log("...entered local binds_on_load")
+
+    send_command('bind f9 gs c cycle WeaponSet')
+    send_command('bind ~f9 gs c cycle WeaponSet reverse')
+    send_command('bind !f9 gs c reset WeaponSet')
+
+    send_command('bind f10 gs c cycle IdleMode')
+    send_command('bind ~f10 gs c cycle IdleMode reverse')
+    send_command('bind !f10 gs c reset IdleMode')
+
+    send_command('bind f11 gs c cycle RangedMode')
+    send_command('bind ~f11 gs c cycle RangedMode reverse')
+    -- send_command('bind !f11 gs c reset RangedMode')
+
+    send_command('bind f12 gs c cycle HybridMode')
+    send_command('bind ~f12 gs c cycle HybridMode reverse')
+    send_command('bind !f12 gs c reset HybridMode')
+
     send_command('bind != input /ja "Bolter\'s Roll" <me>')
 end
 
 function binds_on_unload()
-    -- send_command('unbind ^`')
+    send_command('unbind f9')
+    send_command('unbind ~f9')
+    send_command('unbind !f9')
+    send_command('unbind f10')
+    send_command('unbind ~f10')
+    send_command('unbind !f10')
+    send_command('unbind f11')
+    send_command('unbind ~f11')
+    -- send_command('unbind !f11')
+    send_command('unbind f12')
+    send_command('unbind ~f12')
+    send_command('unbind !f12')
     send_command('unbind !=')
 end
 
@@ -83,6 +120,36 @@ function init_gear_sets()
     Camulus.RA = { name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','"Store TP"+10','Damage taken-5%',}}
     Camulus.WSD_MAB = { name="Camulus's Mantle", augments={'AGI+20','Mag. Acc+20 /Mag. Dmg.+20','AGI+10','Weapon skill damage +10%',}}
     Camulus.WSD_STR = { name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}}
+
+
+    sets.WeaponSet = {}
+    sets.WeaponSet["Daggers"] = {
+        main="Gleti's Knife",
+        sub="Ternion Dagger +1",
+        range="Anarchy +2", --TP Bonus
+    }
+    sets.WeaponSet["Naegling"] = {
+        main="Naegling",
+        sub="Gleti's Knife",
+        range="Anarchy +2", --TP Bonus
+    }
+    sets.WeaponSet["Ranged: Magical"] = {
+        main="Naegling",
+        sub="Tauret",
+        range="Fomalhaut",
+    }
+    sets.WeaponSet["Ranged: Physical"] = {
+        main="Lanun Knife",
+        sub="Nusku Shield",
+        range="Fomalhaut",
+    }
+
+    sets.TH = {
+        -- ammo="Perfect Lucky Egg", --TH+1
+        head="Volte Cap", --TH+1
+        -- feet="Chironic Slippers", -- TH+1
+        waist="Chaac Belt", --TH+1
+    }
 
     -- Precast Sets
 
@@ -144,10 +211,11 @@ function init_gear_sets()
         head="Ikenga's Hat", --Snap+6
         body="Ikenga's Vest", --Snap+9
         hands="Ikenga's Gloves", --Sanp+7
-        -- back="Navarch's Mantle",
+        back="Navarch's Mantle",
         -- waist="Impulse Belt",
         legs="Ikenga's Trousers", --Snap+5
-        feet="Ikenga's Clogs", --Snap+5
+        -- feet="Ikenga's Clogs", --Snap+5
+        feet="Meghanada Jambeaux +2", --Snap+8
     }
 
     -- Weaponskill sets
@@ -201,7 +269,8 @@ function init_gear_sets()
     sets.precast.WS['Leaden Salute'] = {
         ammo=gear.WSbullet,
         head="Pixie Hairpin +1",
-        neck="Ygnas's Resolve +1",
+        -- neck="Ygnas's Resolve +1",
+        neck="Commodore Charm +1",
         lear="Friomisi Earring", -- MAB+10
         rear="Moldavite Earring", --MAB+5
         body="Lanun Frac +4",
@@ -210,6 +279,25 @@ function init_gear_sets()
         lring="Dingir Ring", --MAB+10
         rring="Arvina Ringlet +1", --MAB+3
         back=Camulus.WSD_MAB,
+        -- waist="Null Belt",
+        waist="Sveltesse Gouriz +1", --AGI+10
+        legs="Nyame Flanchard",
+        feet="Lanun Bottes +3",
+    }
+
+    sets.precast.WS['Hot Shot'] = {
+        ammo=gear.WSbullet,
+        head="Ikenga's Hat",
+        neck="Commodore Charm +1",
+        lear="Friomisi Earring", -- MAB+10
+        rear="Chasasseur's Earring +1",
+        body="Lanun Frac +4",
+        hands="Chasseur's Gants +3", -- for now?
+        lring="Dingir Ring", --MAB+10
+        rring="Meghanada Ring",
+        back=Camulus.WSD_MAB,
+        -- waist="Null Belt",
+        waist="Sveltesse Gouriz +1", --AGI+10
         legs="Nyame Flanchard",
         feet="Lanun Bottes +3",
     }
@@ -397,7 +485,7 @@ function init_gear_sets()
         lear="Mache Earring",
         rear="Chas. Earring +1",
         lring="Regal Ring",
-        rring="Rajas Ring",
+        rring="Chirich Ring +1",
     }
 end
 
@@ -613,4 +701,14 @@ end
 -- Select default macro book on initial load or subjob change.
 function select_default_macro_book()
     set_macro_page(1, 4)
+end
+
+function customize_idle_set(idleSet)
+    idleSet = set_combine(idleSet, sets.WeaponSet[state.WeaponSet.current])
+    return idleSet
+end
+
+function customize_melee_set(meleeSet)
+    meleeSet = set_combine(meleeSet, sets.WeaponSet[state.WeaponSet.current])
+    return meleeSet
 end
