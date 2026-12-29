@@ -28,7 +28,7 @@ function init_gear_sets()
         -- hands="Amalric Gages", -- MAB+23, MBII+5
         hands="Jhakri Cuffs +2", --MAB+40
         lring="Weatherspoon Ring", --MAB+10
-        rring="Acumen Ring", -- MAB+4
+        rring="Freke Ring", -- MAB+8
         back="Izdubar Mantle", -- MAB+10
         waist="Aswang Sash", -- MAB+3
         legs="Jhakri Slops +2", -- MAB+42

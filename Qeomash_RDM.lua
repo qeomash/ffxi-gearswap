@@ -345,7 +345,7 @@ function init_gear_sets()
     sets.midcast['Enhancing Magic'] = {
         main=gear.Colada.EnhancingDur,
         sub="Ammurapi Shield", --Dura+10%
-        head="Umuthi Hat", --+13
+        head="Befouled Crown", --+16
         neck="Hoxne Torque", -- +30
         lear="Mimir Earring", -- +10
         rear="Lethargy Earring +1", -- duration+8%
@@ -362,7 +362,7 @@ function init_gear_sets()
         {
             main="Pukulatmuj +1", -- +11
             sub="Forfend +1", -- +10
-            head="Umuthi Hat", --+13
+            head="Befouled Crown", --+16
             neck="Hoxne Torque", -- +30
             hands=sets.Relic.Hands, -- +25
             lear="Mimir Earring", -- +10
@@ -501,7 +501,7 @@ function init_gear_sets()
         rring="Stikini Ring +1",
         -- back="Aurist's Cape +1", --bis, after augmenting
         back=Sucellos.EnfeeblingMnd,
-        waist="Ovate Rope", --macc+8
+        waist="Obstinate Sash",
         legs=sets.Empyrean.legs,
         feet=sets.Empyrean.feet,
     }
@@ -533,6 +533,7 @@ function init_gear_sets()
         ammo="Regal Gem",
         rring="Weatherspoon Ring",
     })
+    sets.midcast['Slow'] = sets.TH
     sets.midcast['Silence'] = sets.Enfeebling.Duration
     sets.midcast['Sleep'] = sets.Enfeebling.Duration
     sets.midcast["Bind"] = sets.Enfeebling.Duration
@@ -577,7 +578,7 @@ function init_gear_sets()
         hands=sets.Empyrean.hands, -- MAB+47, MD+22
         -- hands="Jhakri Cuffs +2", --MAB+40
         lring="Weatherspoon Ring", --MAB+10
-        rring="Acumen Ring", -- MAB+4
+        rring="Freke Ring", -- MAB+8
         back=Sucellos.Nuke,
         waist="Aswang Sash", -- MAB+3
         -- waist="Acuity Belt +1", --needs to be agumented
@@ -664,7 +665,8 @@ function init_gear_sets()
         lear="Sherida Earring",
         rear="Telos Earring",
         body="Malignance Tabard",
-        hands="Malignance Gloves",
+        -- hands="Malignance Gloves",
+        hands="Ayanmo Manopolas +2",
         lring="Chirich Ring +1",
         rring="Chirich Ring +1",
         back=Sucellos.DA,
