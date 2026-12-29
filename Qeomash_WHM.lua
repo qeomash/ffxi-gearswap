@@ -65,22 +65,22 @@ function init_gear_sets()
         head="Healer's Cap",
         body="Theophany Bliaut +2",
         hands="Theophany Mitts +2",
-        legs="Theophany Pantaloons +1",
+        legs="Theophany Pantaloons +2",
         feet="Theophany Duckbills +1",
     }
     sets.Relic = {
-        head="",
-        body="",
-        hands="",
-        legs="",
-        feet="",
+        head="Piety Cap",
+        body="Piety Bliaut",
+        hands="Piety Mitts",
+        legs="Piety Pantaloons",
+        feet="Piety Duckbills",
     }
     sets.Empyrean = {
-        head="Ebers Cap",
-        body="Ebers Bliaut +1",
-        hands="Orison Mitts +1",
+        head="Ebers Cap +2",
+        body="Ebers Bliaut +2",
+        hands="Ebers Mitts +1",
         legs="Ebers Pantaloons +3",
-        feet="Orison Duckbills +1",
+        feet="Ebers Duckbills +1",
     }
 
     sets.fastshoes = {
@@ -88,7 +88,8 @@ function init_gear_sets()
     }
     sets.TH = {
         head="Volte Cap", --TH+1
-        ammo="Perfect Lucky Egg", -- TH+1
+        -- ammo="Perfect Lucky Egg", -- TH+1
+        body="Volte Jupon", --TH+2
         waist="Chaac Belt", --TH+1
         legs="Volte Hose", --TH+1
     }
@@ -101,6 +102,7 @@ function init_gear_sets()
     sets.precast.FC = {
         head="Vanya Hood", --FC+10%
         -- neck="Cleric's Torque", --FC+6%
+        neck="Baetyl Pendant", --FC+4%
         lear="Malignance Earring", --FC+4%
         rear="Loquacious Earring", --FC+2%
         body="Inyanga Jubbah +2", --FC+14%
@@ -128,8 +130,8 @@ function init_gear_sets()
     sets.precast.FC.Curaga = sets.precast.FC.Cure
     sets.precast.FC.CureSolace = sets.precast.FC.Cure
 
-    sets.precast.JA.Benediction = {body="Piety Bliaut +2"}
-    sets.precast.JA["Devotion"] = {head="Piety Cap +1"}
+    sets.precast.JA.Benediction = {body=sets.Relic.body}
+    sets.precast.JA["Devotion"] = {head=sets.Relic.head}
 
     sets.midcast.Cure = {
         main="Queller Rod", -- CPII+2%,CP+10%
@@ -137,7 +139,7 @@ function init_gear_sets()
         ammo="Psilomene", --Enmity-3
         head="Kaykaus Mitra +1", -- CP+11%,CPII
         neck="Cleric's Torque", -- CP+5%
-        body=sets.Empyrean.body, --CPII, Solace+18
+        body=sets.Empyrean.body, --Solace+18
         -- body="Kaykaus Bliaut", -- CPII+4%
         hands=sets.Artifact.hands, --CPII+2%
         lear="Orison Earring", --CP+2%
@@ -149,7 +151,7 @@ function init_gear_sets()
     }
     sets.midcast.Curaga = set_combine(sets.midcast.Cure, {
         -- body=sets.Artifact.body,
-        body="Kaykaus Bliaut", -- CPII+4%
+        body="Kaykaus Bliaut +1", -- CPII+4%
     })
 
     sets.midcast.Cursna = {
@@ -174,7 +176,7 @@ function init_gear_sets()
         main="Daybreak", --just to ensure ammurapi
         sub="Ammurapi Shield",
         head="Inyanga Tiara +2", -- +12%
-        -- body="Piety Bliaut +2", -- +36% HP
+        body=sets.Relic.body, --potency+
         hands=sets.Empyrean.hands, --dura+
         waist="Embla Sash",
         legs=sets.Artifact.legs,
@@ -182,6 +184,19 @@ function init_gear_sets()
     }
 
     sets.midcast['Dia'] = sets.TH
+
+    sets.midcast.BarElement = {
+        head=sets.Empyrean.head,
+        body=sets.Empyrean.body,
+        hands=sets.Empyrean.hands,
+        legs=sets.Relic.legs,
+        feet=sets.Empyrean.feet,
+        lear="Mimir Earring", -- skill+10
+        rear="Andoaa Earring", -- skill+5
+        lring="Stikini Ring +1", -- skill+5
+        rring="Stikini Ring +1", -- skill+5
+        neck="Hoxne Torque" -- skill+30
+    }
 
     --------------------------------------
     -- Idle Sets
@@ -246,6 +261,8 @@ function init_gear_sets()
     }
 
     sets.resting = sets.idle.Refresh
+
+    -- # TODO: auspice use some feet
 
 end
 
