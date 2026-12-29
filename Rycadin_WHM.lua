@@ -59,6 +59,7 @@ function init_gear_sets()
     sets.precast.FC = {
         -- main="Grioavolr", -- FC+4%
         head="Ebers Cap +3",
+        neck="Cleric's Torque", --FC+6%
         lear="Loqacious Earring",
         body="Inyanga Jubbah +2", -- FC+14%
         hands="Aya. Manopolas +2", --maybe try those garbage things you got?
@@ -92,7 +93,7 @@ function init_gear_sets()
     -- CureMelee spell map should default back to Healing Magic.
 
     -- Precast sets to enhance JAs
-    sets.precast.JA.Benediction = {body="Piety Bliaut +2"}
+    sets.precast.JA.Benediction = {body="Piety Bliaut +3"}
     sets.precast.JA["Devotion"] = {head="Piety Cap +1"}
 
     -- Waltz set (chr and vit)
@@ -172,6 +173,7 @@ function init_gear_sets()
     --     body="Orison Bliaud +2",hands="Hieros Mittens",ring1="Ephedra Ring",ring2="Sirona's Ring",
     --     back="Mending Cape",waist="Goading Belt",legs="Theophany Pantaloons",feet="Gendewitha Galoshes"}
     sets.midcast.Cursna = {
+        main="Yagrush",
         back="Alaunus's Cape", -- Cursna +25
         legs="Theophany Pantaloons +2",
         rear="Ebers Earring +1", --sk+10
@@ -193,7 +195,7 @@ function init_gear_sets()
     --     back="Mending Cape",waist="Olympus Sash",legs="Piety Pantaloons",feet="Orison Duckbills +2"}
     sets.midcast['Enhancing Magic'] = {
         main="Gada", --skill+18,dura+6%
-        sub="Genub's Shield",
+        sub="Ammurapi Shield", --dura+10%
         hands="Inyanga Dastanas +2", -- all skills +20
         feet="Theophany Duckbills +3", -- skill+19,dura+10%
         waist="Embla Sash", --dura+10%
@@ -212,7 +214,7 @@ function init_gear_sets()
     --     back="Mending Cape",waist="Olympus Sash",legs="Piety Pantaloons",feet="Orison Duckbills +2"}
     sets.midcast.BarElement = {
         main="Gada", --skill+18,dura+6%
-        sub="Genub's Shield",
+        sub="Ammurapi Shield", --dura+10%
         head="Ebers Cap +3", -- CP+19%
         body="Ebers Bliaut +3", --CPII, Solace+18
         hands="Ebers Mitts +3", --dura+24
@@ -223,8 +225,9 @@ function init_gear_sets()
 
     sets.midcast.Regen = {
         main="Bolelabunga", -- +12%
+        sub="Ammurapi Shield", --dura+10%
         head="Inyanga Tiara +2", -- +12%
-        body="Piety Bliaut +2", -- +36% HP
+        body="Piety Bliaut +3", -- +36% HP
         hands="Ebers Mitts +3", --dura+24
         waist="Embla Sash",
         legs="Theophany Pantaloons +2",
@@ -259,7 +262,7 @@ function init_gear_sets()
     sets.Enfeebling = {}
     sets.Enfeebling.Int = {
         main="Grioavolr",
-        sub="Staff Strap",
+        -- sub="Staff Strap",
         head="Inyanga Tiara +2",
         neck="Enfeebling Torque",
         ear1="Moldavite Earring",
