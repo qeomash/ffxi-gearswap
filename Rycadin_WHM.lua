@@ -24,10 +24,51 @@ end
 function user_setup()
     -- state.OffenseMode:options('None', 'Normal')
     -- state.CastingMode:options('Normal', 'Resistant')
-    -- state.IdleMode:options('Normal', 'PDT')
+    state.IdleMode:options('Normal', 'DT', 'Refresh')
 
     select_default_macro_book()
     send_command('wait 2;input /lockstyleset 10/l2')
+end
+
+
+function binds_on_load()
+    debug_log("...entered local binds_on_load")
+
+    send_command('bind f9 gs c cycle WeaponSet')
+    send_command('bind ~f9 gs c cycle WeaponSet reverse')
+    send_command('bind !f9 gs c reset WeaponSet')
+
+    send_command('bind f10 gs c cycle IdleMode')
+    send_command('bind ~f10 gs c cycle IdleMode reverse')
+    send_command('bind !f10 gs c reset IdleMode')
+
+    send_command('bind f11 gs c cycle CastingMode')
+    send_command('bind ~f11 gs c cycle CastingMode reverse')
+    -- send_command('bind !f11 gs c reset CastingMode')
+
+    send_command('bind f12 gs c cycle HybridMode')
+    send_command('bind ~f12 gs c cycle HybridMode reverse')
+    send_command('bind !f12 gs c reset HybridMode')
+
+    send_command('bind != gs equip fastshoes')
+end
+
+
+function binds_on_unload()
+    send_command('unbind f9')
+    send_command('unbind ~f9')
+    send_command('unbind !f9')
+    send_command('unbind f10')
+    send_command('unbind ~f10')
+    send_command('unbind !f10')
+    send_command('unbind f11')
+    send_command('unbind ~f11')
+    -- send_command('unbind !f11')
+    send_command('unbind f12')
+    send_command('unbind ~f12')
+    send_command('unbind !f12')
+
+    send_command('unbind !=')
 end
 
 -- Define sets and vars used by this job file.
@@ -196,7 +237,8 @@ function init_gear_sets()
     sets.midcast['Enhancing Magic'] = {
         main="Gada", --skill+18,dura+6%
         sub="Ammurapi Shield", --dura+10%
-        hands="Inyanga Dastanas +2", -- all skills +20
+        -- hands="Inyanga Dastanas +2", -- all skills +20
+        hands="Dynasty Mitts", --dura+5%
         feet="Theophany Duckbills +3", -- skill+19,dura+10%
         waist="Embla Sash", --dura+10%
     }
@@ -234,49 +276,25 @@ function init_gear_sets()
         feet="Theophany Duckbills +3", --dura+10%
     }
 
-    -- sets.midcast.Protectra = {ring1="Sheltered Ring",feet="Piety Duckbills +1"}
-
-    -- sets.midcast.Shellra = {ring1="Sheltered Ring",legs="Piety Pantaloons"}
     sets.midcast['Dia'] = sets.TH
 
-    -- sets.midcast['Divine Magic'] = {main="Bolelabunga",sub="Genbu's Shield",
-    --     head="Nahtirah Hat",neck="Colossus's Torque",ear1="Psystorm Earring",ear2="Lifestorm Earring",
-    --     body="Vanir Cotehardie",hands="Yaoyotl Gloves",ring2="Sangoma Ring",
-    --     back="Refraction Cape",waist=gear.ElementalObi,legs="Theophany Pantaloons",feet="Gendewitha Galoshes"}
-
-    -- sets.midcast['Dark Magic'] = {main="Bolelabunga", sub="Genbu's Shield",
-    --     head="Nahtirah Hat",neck="Aesir Torque",ear1="Psystorm Earring",ear2="Lifestorm Earring",
-    --     body="Vanir Cotehardie",hands="Yaoyotl Gloves",ring1="Strendu Ring",ring2="Sangoma Ring",
-    --     back="Refraction Cape",waist="Demonry Sash",legs="Bokwus Slops",feet="Piety Duckbills +1"}
-
-    -- -- Custom spell classes
-    -- sets.midcast.MndEnfeebles = {main="Lehbrailg +2", sub="Mephitis Grip",
-    --     head="Nahtirah Hat",neck="Weike Torque",ear1="Psystorm Earring",ear2="Lifestorm Earring",
-    --     body="Vanir Cotehardie",hands="Yaoyotl Gloves",ring1="Aquasoul Ring",ring2="Sangoma Ring",
-    --     back="Refraction Cape",waist="Demonry Sash",legs="Bokwus Slops",feet="Piety Duckbills +1"}
-
-    -- sets.midcast.IntEnfeebles = {main="Lehbrailg +2", sub="Mephitis Grip",
-    --     head="Nahtirah Hat",neck="Weike Torque",ear1="Psystorm Earring",ear2="Lifestorm Earring",
-    --     body="Vanir Cotehardie",hands="Yaoyotl Gloves",ring1="Icesoul Ring",ring2="Sangoma Ring",
-    --     back="Refraction Cape",waist="Demonry Sash",legs="Bokwus Slops",feet="Piety Duckbills +1"}
-    sets.Enfeebling = {}
-    sets.Enfeebling.Int = {
-        main="Grioavolr",
-        -- sub="Staff Strap",
+    sets.midcast['Enfeebling Magic'] = {
+        main="Kaja Rod",
+        sub="Ammurapi Shield",
         head="Inyanga Tiara +2",
-        neck="Enfeebling Torque",
-        ear1="Moldavite Earring",
-        body="Inyanga Jubbah +2",
-        hands="Inyanga Dastanas +2",
-        ring1="Ayanmo Ring",
-        ring2="Inyanga Ring",
+        neck="Null Loop",
+        lear="Regal Earring",
+        rear="Ebers Earring +1",
+        body="Theophany Bliaut +4",
+        hands="Regal Cuffs",
+        ring1="Kishar Ring",
+        ring2="Stikini Ring",
         back="Null Shawl",
         waist="Demonry Sash",
         legs="Inyanga Shalwar +2",
-        feet="Inyanga Crackows +2",
+        feet="Theophany Duckbills +3",
     }
-    sets.midcast['Enfeebling Magic'] = sets.Enfeebling.Int
-    -- Sets to return to when not performing an action.
+
 
     -- Resting sets
     sets.resting = {main=gear.Staff.HMP,
@@ -301,57 +319,36 @@ function init_gear_sets()
         -- hands="Inyanga Dastanas +2", --refresh?
         hands="Ebers Mitts +3", --DT-10%
         -- ring1="Ayanmo Ring",
-        ring1="Gurebu's Ring",
+        ring1="Gurebu's Ring", --Refresh+2
         ring2="Shneddick Ring",
         back=Alaunus.Idle,
         waist="Demonry Sash",
         legs="Ebers Pantaloons +3", --DT-13%
         feet="Inyanga Crackows +2",
     }
+    sets.idle.DT = set_combine(sets.idle, {
+        main="Bolelabunga",
+        sub="Genbu's Shield",
+        head="Bunzi's Hat",
+        neck="Loricate Torque +1", --DT-6%
+        body="Bunzi's Robe",
+        hands="Bunzi's Gloves",
+        legs="Bunzi's Pants",
+        feet="Nyame Sollerets",
+    })
+    sets.idle.Refresh = set_combine(sets.idle, {
+        main="Bolelabunga", --Refresh=1,Regen+1
+        ammo="Homiliary", --R+1
+        ring1="Gurebu's Ring", --Refresh+2
+        body="Ebers Bliaut +3", --Refresh+4
+        -- 5 pieces of Inyanga for R+4:
+        head="Inyanga Tiara +2",
+        hands="Inyan. Dastanas +2",
+        legs="Inyanga Shalwar +2",
+        ring2="Inyanga Ring",
+        feet="Inyanga Crackows +2",
+    })
 
-    -- sets.idle.PDT = {main="Bolelabunga", sub="Genbu's Shield",ammo="Incantor Stone",
-    --     head="Nahtirah Hat",neck="Twilight Torque",ear1="Bloodgem Earring",ear2="Loquacious Earring",
-    --     body="Gendewitha Bliaut",hands="Gendewitha Gages",ring1="Defending Ring",ring2=gear.DarkRing.physical,
-    --     back="Umbra Cape",waist="Witful Belt",legs="Gendewitha Spats",feet="Herald's Gaiters"}
-
-    -- sets.idle.Town = {main="Bolelabunga", sub="Genbu's Shield",ammo="Incantor Stone",
-    --     head="Gendewitha Caubeen",neck="Wiglen Gorget",ear1="Bloodgem Earring",ear2="Loquacious Earring",
-    --     body="Gendewitha Bliaut",hands="Gendewitha Gages",ring1="Sheltered Ring",ring2="Paguroidea Ring",
-    --     back="Umbra Cape",waist="Witful Belt",legs="Nares Trews",feet="Herald's Gaiters"}
-
-    -- sets.idle.Weak = {main="Bolelabunga",sub="Genbu's Shield",ammo="Incantor Stone",
-    --     head="Nahtirah Hat",neck="Twilight Torque",ear1="Bloodgem Earring",ear2="Loquacious Earring",
-    --     body="Gendewitha Bliaut",hands="Yaoyotl Gloves",ring1="Defending Ring",ring2="Meridian Ring",
-    --     back="Umbra Cape",waist="Witful Belt",legs="Nares Trews",feet="Gendewitha Galoshes"}
-
-    -- -- Defense sets
-
-    -- sets.defense.PDT = {main=gear.Staff.PDT,sub="Achaq Grip",
-    --     head="Gendewitha Caubeen",neck="Twilight Torque",
-    --     body="Gendewitha Bliaut",hands="Gendewitha Gages",ring1="Defending Ring",ring2=gear.DarkRing.physical,
-    --     back="Umbra Cape",legs="Gendewitha Spats",feet="Gendewitha Galoshes"}
-
-    -- sets.defense.MDT = {main=gear.Staff.PDT,sub="Achaq Grip",
-    --     head="Nahtirah Hat",neck="Twilight Torque",
-    --     body="Vanir Cotehardie",hands="Yaoyotl Gloves",ring1="Defending Ring",ring2="Shadow Ring",
-    --     back="Tuilha Cape",legs="Bokwus Slops",feet="Gendewitha Galoshes"}
-
-    -- sets.Kiting = {feet="Herald's Gaiters"}
-
-    -- sets.latent_refresh = {waist="Fucho-no-obi"}
-
-    -- Engaged sets
-
-    -- Variations for TP weapon and (optional) offense/defense modes.  Code will fall back on previous
-    -- sets if more refined versions aren't defined.
-    -- If you create a set with both offense and defense modes, the offense mode should be first.
-    -- EG: sets.engaged.Dagger.Accuracy.Evasion
-
-    -- Basic set for if no TP weapon is defined.
-    -- sets.engaged = {
-    --     head="Nahtirah Hat",neck="Asperity Necklace",ear1="Bladeborn Earring",ear2="Steelflash Earring",
-    --     body="Vanir Cotehardie",hands="Dynasty Mitts",ring1="Rajas Ring",ring2="K'ayres Ring",
-    --     back="Umbra Cape",waist="Goading Belt",legs="Gendewitha Spats",feet="Gendewitha Galoshes"}
     sets.engaged = {
         main="Tishtrya",
         head="Ayanmo Zucchetto +2",
@@ -380,10 +377,10 @@ end
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 -- Set eventArgs.useMidcastGear to true if we want midcast gear equipped on precast.
 function job_precast(spell, action, spellMap, eventArgs)
-    if spell.english == "Paralyna" and buffactive.Paralyzed then
-        -- no gear swaps if we're paralyzed, to avoid blinking while trying to remove it.
-        eventArgs.handled = true
-    end
+    -- if spell.english == "Paralyna" and buffactive.Paralyzed then
+    --     -- no gear swaps if we're paralyzed, to avoid blinking while trying to remove it.
+    --     eventArgs.handled = true
+    -- end
 
     -- if spell.skill == 'Healing Magic' then
     --     gear.default.obi_back = "Mending Cape"
